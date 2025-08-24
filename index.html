@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اكسب جواهر مجانا 💎</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url("OIP.webp");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            margin: 0;
+            height: 100vh;
+        }
+        h1 { color: rgb(1, 1, 145); }
+        .container { display: flex; justify-content: center; align-items: center; height: 100vh; flex-direction: column; }
+        .form_area { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.2); width: 300px; margin-top: 20px; }
+        .form_group { margin-bottom: 15px; }
+        .form_style { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 5px; }
+        .btn { width: 100%; padding: 10px; background: blue; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        .btn:hover { background: darkblue; }
+        .title { font-size: 20px; margin-bottom: 10px; text-align: center; }
+        .sub_title { font-size: 14px; margin-bottom: 5px; display: block; }
+        .link { color: blue; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 🔹 العنوان الرئيسي -->
+        <center>
+            <h1>اكسب جواهر </h1> 
+            <h1>مجانا 💎</h1>
+        </center>
+
+        <!-- 🔹 الفورم -->
+        <div class="form_area">
+            <p class="title">تسجيل حسابك</p>
+            <form id="signupForm">
+                <div class="form_group">
+                    <label class="sub_title" for="name">الاسم</label>
+                    <input placeholder="اكتب اسمك الكامل" class="form_style" type="text" id="name" required>
+                </div>
+                <div class="form_group">
+                    <label class="sub_title" for="email">البريد الإلكتروني</label>
+                    <input placeholder="اكتب بريدك الإلكتروني" class="form_style" type="email" id="email" required>
+                </div>
+                <div class="form_group">
+                    <label class="sub_title" for="password">كلمة المرور</label>
+                    <input placeholder="اكتب كلمة المرور" class="form_style" type="password" id="password" required>
+                </div>
+                <div>
+                    <button class="btn" type="submit">سجّل الآن 🎁</button>
+                    <p>لديك حساب؟ <a class="link" href="">تسجيل الدخول</a></p>
+                </div>
+            </form>
+            <div id="response" style="margin-top:10px; color:green;"></div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+    document.getElementById('signupForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+
+        fetch('http://localhost:3000/submit', {   // 🔹 رابط السيرفر
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, password })
+        })
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('response').innerText = data.message + " 🎉";
+        })
+        .catch(error => console.error('Error:', error));
+    });
+    </script>
+</body>
+</html>
